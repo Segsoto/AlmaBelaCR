@@ -147,23 +147,20 @@ summary:focus-visible,
 
 .nav-tab {
   padding: 10px 14px;
-  border-radius: var(--radius-md);
+  border-radius: 0;
   border: 1px solid transparent;
-  background: rgba(255, 255, 255, 0.34);
+  background: transparent;
 }
 
 .nav-tab:hover,
 .nav-tab:focus-visible {
   color: var(--text);
-  transform: translateY(-1px);
-  border-color: rgba(42, 42, 42, 0.08);
-  background: rgba(255, 255, 255, 0.72);
+  border-bottom-color: var(--accent);
 }
 
 .nav-tab--active {
   color: var(--text);
-  background: rgba(255, 255, 255, 0.82);
-  border-color: rgba(42, 42, 42, 0.08);
+  border-bottom-color: var(--accent-strong);
 }
 
 .nav-cta {
@@ -630,7 +627,6 @@ summary:focus-visible,
   grid-template-columns: 1.15fr minmax(0, .85fr) minmax(0, .65fr);
   gap: clamp(22px, 4vw, 52px);
   align-items: start;
-  margin-bottom: 24px;
 }
 
 .footer-wordmark {
@@ -721,14 +717,6 @@ summary:focus-visible,
 
 .footer a:focus-visible {
   outline-color: #f7e9d5;
-}
-
-.footer-copy {
-  margin: 0;
-  padding: 16px 56px 0 0;
-  border-top: 1px solid rgba(255, 255, 255, .22);
-  color: #e1e6dd;
-  font-size: .84rem;
 }
 
 .floating-whatsapp {
@@ -1007,5 +995,43 @@ summary:focus-visible,
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* The focal coordinates are measured on the original portraits (all 2:3). */
+.portrait-focus--reception { --face-x: .67; --face-y: .24; }
+.portrait-focus--aesthetics { --face-x: .61; --face-y: .26; }
+.portrait-focus--liftera { --face-x: .375; --face-y: .25; }
+.portrait-focus--team-reception { --face-x: .37; --face-y: .39; }
+.portrait-focus--doctor { --face-x: .51; --face-y: .30; }
+
+.portrait-frame {
+  position: relative;
+  overflow: hidden;
+}
+
+.portrait-frame > img.portrait-focus {
+  object-position: calc(var(--face-x) * 100%) calc(var(--face-y) * 100%);
+}
+
+@supports (width: 1cqw) {
+  .portrait-frame {
+    container-type: size;
+  }
+
+  .portrait-frame > img.portrait-focus {
+    --portrait-ratio: .6666667;
+    --space-to-edge: min(var(--face-x), calc(1 - var(--face-x)));
+    --crop-width: max(100cqw, calc(100cqh * var(--portrait-ratio)), calc(50cqw / var(--space-to-edge)));
+    --crop-height: calc(var(--crop-width) / var(--portrait-ratio));
+    position: absolute;
+    inset: auto;
+    width: var(--crop-width);
+    height: var(--crop-height);
+    max-width: none;
+    left: clamp(calc(100% - var(--crop-width)), calc(50% - var(--face-x) * var(--crop-width)), 0px);
+    top: clamp(calc(100% - var(--crop-height)), calc(34% - var(--face-y) * var(--crop-height)), 0px);
+    object-fit: cover;
+    object-position: center;
   }
 }

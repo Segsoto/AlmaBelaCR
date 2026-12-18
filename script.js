@@ -17,8 +17,6 @@ function initializeChapters(chapters) {
   function selectChapter(index, { focus = false, animate = true } = {}) {
     index = (index + tabs.length) % tabs.length;
     if (index === activeIndex) return;
-    const previous = activeIndex;
-    const movingBack = index < previous;
     activeIndex = index;
     tabs.forEach((tab, position) => {
       const selected = position === index;
@@ -28,7 +26,6 @@ function initializeChapters(chapters) {
       if (!selected && !panel.hidden) panel.querySelectorAll('video').forEach(video => video.pause());
       panel.hidden = !selected;
       panel.classList.toggle('chapter-enter', selected && animate);
-      panel.classList.toggle('chapter-enter-back', selected && animate && movingBack);
     });
     if (focus) tabs[index].focus({ preventScroll: true });
   }
@@ -174,14 +171,11 @@ function initializeScrollMotion() {
       const mode = element.dataset.scrollMotion;
       if (firstMeasurement && mode !== 'lead' && mode !== 'image') continue;
       const fromAbove = entry.boundingClientRect.top < (entry.rootBounds?.top ?? 0);
-      const distance = (fromAbove ? -1 : 1) * (mode === 'image' ? 22 : 16);
-      const startTransform = mode === 'image'
-        ? 'translateY(' + distance + 'px) scale(.985)'
-        : 'translateY(' + distance + 'px)';
+      const distance = (fromAbove ? -1 : 1) * 8;
       const animation = element.animate([
-        { opacity: mode === 'image' ? .65 : .5, transform: startTransform },
+        { opacity: .82, transform: 'translateY(' + distance + 'px)' },
         { opacity: 1, transform: 'none' }
-      ], { duration: mode === 'image' ? 630 : 470, easing: 'cubic-bezier(.22,.82,.28,1)' });
+      ], { duration: 285, easing: 'cubic-bezier(.22,.82,.28,1)' });
       running.set(element, animation);
       animation.onfinish = () => {
         running.delete(element);

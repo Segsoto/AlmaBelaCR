@@ -41,7 +41,7 @@
 
     <main>
       <section class="section reveal contact-section">
-        <div class="contact-card">
+        <div class="contact-card" data-scroll-motion="lead">
           <div>
             <p class="eyebrow">Contacto</p>
             <h2>Agenda tu valoración en Grecia, Alajuela.</h2>
@@ -54,18 +54,30 @@
             </p>
           </div>
           <div class="contact-actions">
-            <a class="button button-primary" href="https://wa.me/50689139229" target="_blank" rel="noreferrer">(+506) 8913-9229</a>
-            <a class="button button-secondary" href="ubicacion.html">Ver ubicación</a>
+            <a class="button button-primary" href="https://wa.me/50689139229" target="_blank" rel="noreferrer">Escribir por WhatsApp</a>
+            <a class="button button-secondary" href="tel:+50689139229">Llamar al 8913-9229</a>
           </div>
         </div>
+      </section>
+      <section class="contact-guide" aria-labelledby="contacto-guia" data-scroll-motion="copy">
+        <div class="contact-guide-intro">
+          <h2 id="contacto-guia">Antes de tu visita</h2>
+          <p>Podés consultar por un tratamiento específico o pedir orientación para elegir el tipo de valoración.</p>
+        </div>
+        <dl class="contact-guide-topics">
+          <div><dt>Para coordinar una cita</dt><dd>Compartí tu nombre, el servicio que te interesa y los días que te quedan mejor. Consultá la disponibilidad por teléfono o WhatsApp.</dd></div>
+          <div><dt>Para consultar por un tratamiento</dt><dd>En el catálogo encontrás una descripción y un enlace de WhatsApp que ya incluye el nombre del servicio. <a href="servicios.html">Explorar servicios</a></dd></div>
+          <div><dt>Para llegar a Almabela</dt><dd>La entrada está en la planta baja del edificio Farmás, cerca de Urgencias del Hospital San Francisco de Asís. <a href="ubicacion.html">Ver indicaciones y mapa</a></dd></div>
+        </dl>
       </section>
     </main>
 
     <footer class="footer">
       <div class="footer-grid">
-        <div>
-          <p class="footer-brand">Almabela</p>
+        <div class="footer-identity">
+          <div class="footer-wordmark"><img src="img/logo1.jpg" alt="" width="46" height="46" loading="lazy" /><p class="footer-brand">Almabela</p></div>
           <p>Medicina estética integral en Grecia, Alajuela.</p>
+          <a class="footer-phone" href="tel:+50689139229">+506 8913-9229</a>
         </div>
         <div>
           <p class="footer-heading">Páginas</p>
@@ -79,17 +91,17 @@
         </div>
         <div>
           <p class="footer-heading">Redes sociales</p>
-          <div class="footer-social">
+          <nav class="footer-social" aria-label="Redes sociales y WhatsApp">
             <a href="https://www.instagram.com/almabelacr/" target="_blank" rel="noreferrer">
-              <span aria-hidden="true"></span> Instagram
+              <span class="footer-icon footer-icon--instagram" aria-hidden="true"></span><span>Instagram</span>
             </a>
             <a href="https://www.facebook.com/profile.php?id=61564676731114" target="_blank" rel="noreferrer">
-              <span aria-hidden="true"></span> Facebook
+              <span class="footer-icon footer-icon--facebook" aria-hidden="true"></span><span>Facebook</span>
             </a>
             <a href="https://wa.me/50689139229" target="_blank" rel="noreferrer">
-              <span aria-hidden="true"></span> WhatsApp
+              <span class="footer-icon footer-icon--whatsapp" aria-hidden="true"></span><span>WhatsApp</span>
             </a>
-          </div>
+          </nav>
         </div>
       </div>
       <p class="footer-copy">Almabela · Rejuvenecer la piel de forma natural y segura.</p>

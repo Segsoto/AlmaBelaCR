@@ -1,357 +1,226 @@
-const carouselGroups = [
-  {
-    id: 'faciales',
-    services: [
-      {
-        category: 'Microagujas',
-        title: 'Microagujas',
-        description: 'Estimula la producción de colágeno para mejorar la textura de la piel, cicatrices y líneas finas.',
-      },
-      {
-        category: 'Limpieza Facial',
-        title: 'Limpieza Facial',
-        description: 'Elimina impurezas y células muertas para una piel más limpia, fresca y saludable.',
-      },
-      {
-        category: 'Hydrafacial',
-        title: 'Hydrafacial',
-        description: 'Limpieza profunda, hidratación y revitalización en una sola sesión.',
-      },
-      {
-        category: 'Vampire PRP',
-        title: 'Vampire PRP',
-        description: 'Regeneración natural de la piel mediante factores de crecimiento obtenidos de tu propia sangre.',
-      },
-      {
-        category: 'Cosmelan',
-        title: 'Cosmelan',
-        description: 'Tratamiento líder para la eliminación de manchas y melasma.',
-      },
-      {
-        category: 'Hollywood Peel',
-        title: 'Hollywood Peel',
-        description: 'Renueva la piel, unifica el tono y aporta luminosidad inmediata.',
-      },
-      {
-        category: 'Exosomas',
-        title: 'Exosomas',
-        description: 'Tecnología regenerativa avanzada que favorece la reparación y el rejuvenecimiento cutáneo.',
-      },
-      {
-        category: 'ADN de Salmón',
-        title: 'ADN de Salmón',
-        description: 'Bioestimulación profunda que mejora la hidratación, firmeza y calidad de la piel.',
-      },
-      {
-        category: 'Cóctel de Ojeras',
-        title: 'Cóctel de Ojeras (NCTF)',
-        description: 'Tratamiento especializado que mejora pigmentación, hidratación y signos de fatiga en el contorno de ojos.',
-      },
-    ],
-  },
-  {
-    id: 'estetica',
-    services: [
-      {
-        category: 'Botox',
-        title: 'Botox',
-        description: 'Suaviza líneas de expresión y previene los signos visibles del envejecimiento.',
-      },
-      {
-        category: 'Radiesse',
-        title: 'Radiesse',
-        description: 'Bioestimulador de colágeno que mejora la firmeza y calidad de la piel.',
-      },
-      {
-        category: 'Rellenos',
-        title: 'Rellenos Dérmicos',
-        description: 'Restauran volumen, armonizan rasgos y corrigen surcos de acuerdo con tus necesidades.',
-      },
-    ],
-  },
-  {
-    id: 'suero',
-    services: [
-      {
-        category: 'Megadosis',
-        title: 'Megadosis de Vitamina C',
-        description: 'Potente antioxidante que fortalece el sistema inmunológico y favorece el bienestar general.',
-      },
-      {
-        category: 'NAD+',
-        title: 'Cóctel Eterna Juventud (NAD+)',
-        description: 'Terapia enfocada en la energía celular, el bienestar y el envejecimiento saludable.',
-      },
-      {
-        category: 'Myers',
-        title: 'Cóctel Myers',
-        description: 'Combinación de vitaminas y minerales que ayuda a mejorar energía, hidratación y recuperación.',
-      },
-    ],
-  },
-  {
-    id: 'oftalmo',
-    services: [
-      {
-        category: 'Blefaroplastia',
-        title: "Blefaroplastia en Grecia",
-  description: "Única clínica en Grecia, Alajuela con especialista para cirugía que rejuvenece la mirada corrigiendo exceso de piel, bolsas y párpados caídos."
-},
-      {
-        category: 'Pterigión',
-        title: 'Cirugía de Pterigión',
-        description: 'Procedimiento para eliminar el crecimiento de tejido sobre la superficie ocular.',
-      },
-      {
-        category: 'Chalazión',
-        title: 'Curetaje de Chalazión',
-        description: 'Tratamiento quirúrgico para eliminar quistes localizados en los párpados.',
-      },
-      {
-        category: 'Ojo Seco',
-        title: 'Ojo Seco',
-        description: 'Diagnóstico y tratamiento especializado para mejorar la lubricación y comodidad ocular.',
-      },
-    ],
-  },
-  {
-    id: 'enfermeria',
-    services: [
-      {
-        category: 'Inyectables',
-        title: 'Inyectables',
-        description: 'Aplicación segura y profesional de medicamentos prescritos.',
-      },
-      {
-        category: 'Curaciones',
-        title: 'Curaciones',
-        description: 'Manejo especializado de heridas para favorecer una recuperación adecuada.',
-      },
-      {
-        category: 'Educación',
-        title: 'Educación en Salud',
-        description: 'Orientación personalizada para el cuidado, prevención y promoción de la salud.',
-      },
-    ],
-  },
-  {
-    id: 'adicionales',
-    services: [
-      {
-        category: 'Depilación Láser',
-        title: 'Depilación Láser',
-        description: 'Tecnología avanzada para una reducción eficaz, cómoda y duradera del vello.',
-        badge: 'Unica Clinica en la zona con garantia de resultados desde la primera sesion',
-      },
-      {
-        category: 'Depilación Cuatriláser',
-        title: 'Depilación Cuatriláser',
-        description: 'Tecnología avanzada para una reducción eficaz, cómoda y duradera del vello.',
-      },
-      {
-        category: 'Novias',
-        title: 'Paquete de Novias',
-        description: 'Programa integral para lucir una piel radiante en uno de los días más importantes de tu vida.',
-      },
-      {
-        category: 'Tatuajes',
-        title: 'Remoción de Tatuajes',
-        description: 'Tratamiento láser que elimina progresivamente pigmentos no deseados.',
-      },
-      {
-        category: 'Capilar',
-        title: 'Plasma Capilar',
-        description: 'Estimula el crecimiento y fortalecimiento del cabello mediante factores de crecimiento.',
-      },
-      {
-        category: 'Mesoterapia',
-        title: 'Mesoterapia',
-        description: 'Aplicación de activos específicos para revitalizar la piel y tratar necesidades particulares.',
-      },
-      {
-        category: 'Enzimas',
-        title: 'Enzimas Lipolíticas',
-        description: 'Ayudan a reducir grasa localizada y mejorar el contorno corporal.',
-      },
-      {
-        category: 'Bambuterapia',
-        title: 'Bambuterapia',
-        description: 'Técnica corporal que favorece el drenaje, la relajación y el moldeado de la figura.',
-      },
-    ],
-  },
-];
+function initializeChapters(chapters) {
+  const tabList = chapters.querySelector('.chapter-tabs');
+  const tabs = Array.from(tabList.querySelectorAll('.chapter-tab'));
+  const panels = tabs.map(tab => document.getElementById(tab.hash.slice(1)));
+  if (!tabs.length || panels.some(panel => !panel || !chapters.contains(panel))) return;
 
-const initializeCarouselGroup = ({ id, services }) => {
-  const track = document.getElementById(`${id}-track`);
-  const dots = document.getElementById(`${id}-dots`);
-  const prev = document.getElementById(`${id}-prev`);
-  const next = document.getElementById(`${id}-next`);
+  tabList.setAttribute('role', 'tablist');
+  tabs.forEach((tab, index) => {
+    tab.setAttribute('role', 'tab');
+    tab.setAttribute('aria-controls', panels[index].id);
+    panels[index].setAttribute('role', 'tabpanel');
+    panels[index].setAttribute('aria-labelledby', tab.id);
+    panels[index].tabIndex = 0;
+  });
 
-  if (!track || !dots || !prev || !next || services.length === 0) {
-    return;
-  }
-
-  const duplicateCount = services.length;
-  const loopedServices = [
-    ...services.slice(-duplicateCount),
-    ...services,
-    ...services.slice(0, duplicateCount),
-  ];
-
-  track.innerHTML = loopedServices
-    .map((service) => `
-      <article class="service-card">
-        <span class="service-category">${service.category}</span>
-        <h3>${service.title}</h3>
-        <p>${service.description}</p>
-        ${service.badge ? `<div class="service-badge">${service.badge}</div>` : ''}
-      </article>
-    `)
-    .join('');
-
-  const serviceCards = Array.from(track.querySelectorAll('.service-card'));
-  const realStartIndex = duplicateCount;
-  let activeIndex = 0;
-  let cardOffsets = serviceCards.map((card) => card.offsetLeft);
-
-  const normalizeIndex = (index) => {
-    const total = services.length;
-    return ((index % total) + total) % total;
-  };
-
-  dots.innerHTML = services
-    .map(
-      (_, index) => `
-        <button class="carousel-dot${index === 0 ? ' is-active' : ''}" type="button" aria-label="Ir al servicio ${index + 1}" aria-pressed="${index === 0 ? 'true' : 'false'}"></button>
-      `,
-    )
-    .join('');
-
-  const dotButtons = Array.from(dots.querySelectorAll('.carousel-dot'));
-
-  const updateCarouselState = (index) => {
-    dotButtons.forEach((dot, dotIndex) => {
-      const isActive = dotIndex === index;
-      dot.classList.toggle('is-active', isActive);
-      dot.setAttribute('aria-pressed', String(isActive));
-    });
+  let activeIndex = -1;
+  function selectChapter(index, { focus = false, animate = true } = {}) {
+    index = (index + tabs.length) % tabs.length;
+    if (index === activeIndex) return;
+    const previous = activeIndex;
+    const movingBack = index < previous;
     activeIndex = index;
-  };
-
-  const scrollToIndex = (index, behavior = 'smooth') => {
-    const realIndex = normalizeIndex(index);
-    const targetCard = serviceCards[realStartIndex + realIndex];
-
-    track.scrollTo({
-      left: targetCard.offsetLeft,
-      behavior,
+    tabs.forEach((tab, position) => {
+      const selected = position === index;
+      const panel = panels[position];
+      tab.setAttribute('aria-selected', String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+      if (!selected && !panel.hidden) panel.querySelectorAll('video').forEach(video => video.pause());
+      panel.hidden = !selected;
+      panel.classList.toggle('chapter-enter', selected && animate);
+      panel.classList.toggle('chapter-enter-back', selected && animate && movingBack);
     });
-    updateCarouselState(realIndex);
-  };
-
-  prev.addEventListener('click', () => scrollToIndex(activeIndex - 1));
-  next.addEventListener('click', () => scrollToIndex(activeIndex + 1));
-  dotButtons.forEach((dot, index) => {
-    dot.addEventListener('click', () => scrollToIndex(index));
-  });
-
-  let isAdjustingLoop = false;
-
-  const setInitialPosition = () => {
-    cardOffsets = serviceCards.map((card) => card.offsetLeft);
-    isAdjustingLoop = true;
-    const previousScrollBehavior = track.style.scrollBehavior;
-    track.style.scrollBehavior = 'auto';
-    track.scrollTo({
-      left: serviceCards[realStartIndex].offsetLeft,
-      behavior: 'auto',
-    });
-    track.style.scrollBehavior = previousScrollBehavior;
-    isAdjustingLoop = false;
-    updateCarouselState(0);
-  };
-
-  const initializeCarousel = () => {
-    window.requestAnimationFrame(() => {
-      window.requestAnimationFrame(setInitialPosition);
-    });
-  };
-
-  const updateLoopPosition = () => {
-    if (isAdjustingLoop) {
-      return;
-    }
-
-    const total = services.length;
-    const currentRawIndex = cardOffsets.reduce((closestIndex, offset, index) => {
-      const closestOffset = cardOffsets[closestIndex];
-      return Math.abs(offset - track.scrollLeft) < Math.abs(closestOffset - track.scrollLeft)
-        ? index
-        : closestIndex;
-    }, 0);
-
-    if (currentRawIndex < total) {
-      isAdjustingLoop = true;
-      const previousScrollBehavior = track.style.scrollBehavior;
-      track.style.scrollBehavior = 'auto';
-      track.scrollLeft = serviceCards[currentRawIndex + total].offsetLeft;
-      track.style.scrollBehavior = previousScrollBehavior;
-      isAdjustingLoop = false;
-    } else if (currentRawIndex >= total * 2) {
-      isAdjustingLoop = true;
-      const previousScrollBehavior = track.style.scrollBehavior;
-      track.style.scrollBehavior = 'auto';
-      track.scrollLeft = serviceCards[currentRawIndex - total].offsetLeft;
-      track.style.scrollBehavior = previousScrollBehavior;
-      isAdjustingLoop = false;
-    }
-
-    const normalized = normalizeIndex(currentRawIndex - realStartIndex);
-    if (normalized !== activeIndex) {
-      updateCarouselState(normalized);
-    }
-  };
-
-  track.addEventListener('scroll', () => {
-    window.requestAnimationFrame(updateLoopPosition);
-  });
-
-  window.addEventListener('resize', initializeCarousel);
-  window.addEventListener('load', initializeCarousel);
-  initializeCarousel();
-};
-
-carouselGroups.forEach(initializeCarouselGroup);
-
-const menuToggle = document.querySelector('.menu-toggle');
-const siteNav = document.querySelector('.site-nav');
-
-menuToggle.addEventListener('click', () => {
-  const isOpen = siteNav.classList.toggle('is-open');
-  menuToggle.classList.toggle('is-active', isOpen);
-  menuToggle.setAttribute('aria-expanded', String(isOpen));
-});
-
-siteNav.addEventListener('click', (event) => {
-  if (event.target.matches('a')) {
-    siteNav.classList.remove('is-open');
-    menuToggle.classList.remove('is-active');
-    menuToggle.setAttribute('aria-expanded', 'false');
+    if (focus) tabs[index].focus({ preventScroll: true });
   }
-});
 
-const revealElements = document.querySelectorAll('.reveal');
-const observer = new IntersectionObserver(
-  (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        observer.unobserve(entry.target);
+  function revealHash(animate) {
+    const target = document.getElementById(location.hash.slice(1));
+    const index = target ? panels.findIndex(panel => panel.contains(target)) : -1;
+    if (index < 0) return false;
+
+    selectChapter(index, { animate });
+    if (target.matches('details')) target.open = true;
+    requestAnimationFrame(() => target.scrollIntoView({ block: 'start', behavior: 'instant' }));
+    return true;
+  }
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', event => {
+      if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      selectChapter(index, { focus: true });
+    });
+    tab.addEventListener('keydown', event => {
+      const destinations = { ArrowLeft: index - 1, ArrowRight: index + 1, Home: 0, End: tabs.length - 1 };
+      if (!Object.hasOwn(destinations, event.key)) return;
+      event.preventDefault();
+      selectChapter(destinations[event.key], { focus: true });
+    });
+  });
+
+  let swipeStart;
+  chapters.querySelectorAll('.chapter-image').forEach(image => {
+    image.addEventListener('pointerdown', event => {
+      if (event.pointerType === 'touch' && event.isPrimary) {
+        swipeStart = { id: event.pointerId, x: event.clientX, y: event.clientY };
       }
     });
-  },
-  { threshold: 0.12 },
-);
+    image.addEventListener('pointerup', event => {
+      if (swipeStart?.id !== event.pointerId) return;
+      const x = event.clientX - swipeStart.x;
+      const y = event.clientY - swipeStart.y;
+      swipeStart = undefined;
+      if (Math.abs(x) > 48 && Math.abs(x) > 1.55 * Math.abs(y)) {
+        const focus = panels[activeIndex].contains(document.activeElement);
+        selectChapter(activeIndex + (x < 0 ? 1 : -1), { focus });
+      }
+    });
+    image.addEventListener('pointercancel', () => { swipeStart = undefined; });
+  });
 
-revealElements.forEach((element) => observer.observe(element));
+  if (!revealHash(false)) selectChapter(0, { animate: false });
+  addEventListener('hashchange', () => revealHash(false));
+}
+
+function initializeMenu() {
+  const menuToggle = document.querySelector('.menu-toggle');
+  const siteNav = document.querySelector('.site-nav');
+  if (!menuToggle || !siteNav) return;
+  document.documentElement.classList.add('has-menu');
+
+  function toggleMenu(open) {
+    siteNav.classList.toggle('is-open', open);
+    menuToggle.classList.toggle('is-active', open);
+    menuToggle.setAttribute('aria-expanded', String(open));
+    const label = menuToggle.querySelector('.sr-only');
+    if (label) label.textContent = open ? 'Cerrar menú' : 'Abrir menú';
+  }
+
+  menuToggle.addEventListener('click', () => toggleMenu(!siteNav.classList.contains('is-open')));
+  siteNav.addEventListener('click', event => {
+    if (event.target.closest('a')) toggleMenu(false);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || !siteNav.classList.contains('is-open')) return;
+    toggleMenu(false);
+    menuToggle.focus();
+  });
+}
+
+function initializeTreatmentRows() {
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  document.querySelectorAll('.treatment-row').forEach(row => {
+    const summary = row.querySelector('summary');
+    const detail = row.querySelector('.treatment-detail');
+    if (!summary || !detail || typeof detail.animate !== 'function') return;
+
+    let animation;
+    summary.addEventListener('click', event => {
+      if (reduceMotion.matches && !animation) return;
+      event.preventDefault();
+
+      const opening = !row.open || row.classList.contains('is-closing');
+      const startHeight = row.open ? detail.getBoundingClientRect().height : 0;
+      const startOpacity = row.open ? getComputedStyle(detail).opacity : 0;
+      animation?.cancel();
+      row.open = true;
+      row.classList.toggle('is-closing', !opening);
+      detail.inert = !opening;
+
+      function settle() {
+        row.open = opening;
+        row.classList.remove('is-closing', 'is-animating');
+        detail.inert = false;
+        animation = undefined;
+      }
+
+      if (reduceMotion.matches) {
+        settle();
+        return;
+      }
+
+      row.classList.add('is-animating');
+      const endHeight = opening ? detail.getBoundingClientRect().height : 0;
+      animation = detail.animate([
+        { height: startHeight + 'px', opacity: startOpacity },
+        { height: endHeight + 'px', opacity: opening ? 1 : 0 }
+      ], { duration: opening ? 320 : 230, easing: 'cubic-bezier(.22,.82,.28,1)' });
+      animation.onfinish = settle;
+    });
+  });
+}
+
+function initializeScrollMotion() {
+  if (!('IntersectionObserver' in window) || typeof Element.prototype.animate !== 'function') return;
+
+  const preferences = matchMedia('(prefers-reduced-motion: reduce)');
+  const targets = document.querySelectorAll('[data-scroll-motion], .reveal:not(:has([data-scroll-motion])), .chapter-panels, .footer-grid');
+  const running = new Map();
+  let seen = new WeakSet();
+  let inside = new WeakSet();
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      const element = entry.target;
+      const firstMeasurement = !seen.has(element);
+      seen.add(element);
+      if (!entry.isIntersecting) {
+        if (!running.has(element)) inside.delete(element);
+        continue;
+      }
+      if (inside.has(element)) continue;
+      inside.add(element);
+      if (preferences.matches || element.contains(document.activeElement)) continue;
+
+      const mode = element.dataset.scrollMotion;
+      if (firstMeasurement && mode !== 'lead' && mode !== 'image') continue;
+      const fromAbove = entry.boundingClientRect.top < (entry.rootBounds?.top ?? 0);
+      const distance = (fromAbove ? -1 : 1) * (mode === 'image' ? 22 : 16);
+      const startTransform = mode === 'image'
+        ? 'translateY(' + distance + 'px) scale(.985)'
+        : 'translateY(' + distance + 'px)';
+      const animation = element.animate([
+        { opacity: mode === 'image' ? .65 : .5, transform: startTransform },
+        { opacity: 1, transform: 'none' }
+      ], { duration: mode === 'image' ? 630 : 470, easing: 'cubic-bezier(.22,.82,.28,1)' });
+      running.set(element, animation);
+      animation.onfinish = () => {
+        running.delete(element);
+        const bounds = element.getBoundingClientRect();
+        if (bounds.bottom <= 0 || bounds.top >= innerHeight) inside.delete(element);
+      };
+    }
+  }, { rootMargin: '-5% 0px -12% 0px' });
+
+  function syncPreference() {
+    observer.disconnect();
+    running.forEach(animation => animation.cancel());
+    running.clear();
+    seen = new WeakSet();
+    inside = new WeakSet();
+    if (!preferences.matches) targets.forEach(element => observer.observe(element));
+  }
+
+  preferences.addEventListener('change', syncPreference);
+  syncPreference();
+}
+
+function initializeVideoPlayback() {
+  const videos = document.querySelectorAll('.site-film');
+  videos.forEach(video => {
+    video.addEventListener('play', () => {
+      videos.forEach(other => {
+        if (other !== video && !other.paused) other.pause();
+      });
+    });
+    const row = video.closest('.treatment-row');
+    row?.addEventListener('toggle', () => {
+      if (!row.open) video.pause();
+    });
+  });
+}
+
+document.querySelectorAll('[data-chapters]').forEach(initializeChapters);
+initializeMenu();
+initializeTreatmentRows();
+initializeScrollMotion();
+initializeVideoPlayback();

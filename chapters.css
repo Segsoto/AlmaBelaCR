@@ -115,6 +115,7 @@
 .chapter-heading h2,
 .services-intro h2,
 .liftera-copy h1,
+.liftera-guide h2,
 .liftera-film h2,
 .home-note h2 {
   margin: 0;
@@ -514,6 +515,41 @@
 
 .liftera-zones ul {
   padding-left: 18px;
+}
+
+.liftera-guide {
+  max-width: 76ch;
+  margin-inline: auto;
+  padding: clamp(24px, 5vw, 56px) clamp(16px, 4vw, 36px) 0;
+  color: var(--chapters-ink);
+  line-height: 1.6;
+}
+
+.liftera-guide h2 {
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+}
+
+.liftera-guide h2:not(:first-child) {
+  margin-top: 28px;
+}
+
+.liftera-guide details {
+  padding-block: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.liftera-guide summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.liftera-guide details p {
+  margin-bottom: 0;
+}
+
+.liftera-guide a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .liftera-film {
